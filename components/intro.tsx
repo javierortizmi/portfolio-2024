@@ -1,24 +1,20 @@
 "use client";
 
-import React from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { HiDownload } from 'react-icons/hi';
-import { FaGithubSquare } from 'react-icons/fa';
-import { BsArrowRight, BsLinkedin } from 'react-icons/bs';
-
-import { motion } from 'framer-motion';
-
+import { motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import { BsArrowRight, BsLinkedin } from "react-icons/bs";
+import { FaGithubSquare } from "react-icons/fa";
+import { HiDownload } from "react-icons/hi";
+import { useActiveSectionContext } from "@/context/active-section-context";
+import { useDictionary } from "@/context/dictionary-context";
+import { useSectionInView } from "@/lib/hooks";
 import photo from "@/public/photo.jpg";
-import { useSectionInView } from '@/lib/hooks';
-import { useDictionary } from '@/context/dictionary-context';
-import { useActiveSectionContext } from '@/context/active-section-context';
 
 export default function Intro() {
-  const {dictionary} = useDictionary();
+  const { dictionary } = useDictionary();
   const { ref } = useSectionInView(dictionary.links[0].name, 0.6);
-  const { setActiveSection, setTimeOfLastClick } =
-    useActiveSectionContext();
+  const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
 
   return (
     <section className="mb-20 sm:mb-0 scroll-mt-96" id="home" ref={ref}>
@@ -94,8 +90,9 @@ export default function Intro() {
         </Link>
         <a
           href="/CV_Javier_Ortiz_Millan.pdf"
-          target='_blank'
+          target="_blank"
           className="group h-12 w-56 md:w-auto bg-white px-5 py-3 flex items-center justify-center gap-2 rounded-full outline-none focus:scale-105 hover:scale-105 active:scale-100 transition cursor-pointer borderBlack dark:bg-white/10"
+          rel="noopener"
         >
           {dictionary.introData.CVBtn}
           <HiDownload className="opacity-60 group-hover:translate-y-1 transition" />

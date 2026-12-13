@@ -26,7 +26,9 @@
 
 Project based in [ByteGrad](https://github.com/ByteGrad) portfolio-website. I wanted to create a nice-looking animated portfolio that shows the most important information about me and skills. Also, I wanted to implement an internationalization functionality. Using different json files, Spanish and English dictionaries are provided to the user.
 
-This website was built with React & Next.js (App Router & Server Actions), Typescript, Tailwind CSS, Framer Motion, React Email & Resend, Vercel hosting.
+This website was built with React & Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion and Vercel hosting.
+
+> **Archived.** This portfolio is no longer maintained and is kept online as a showcase. It is built as a fully static export (no server code, no contact form). See [ADR 0001](docs/decisions/0001-archive-as-static-export.md).
 
 [![Website](https://img.shields.io/badge/VISIT%20THE-WEBSITE-blue?style=for-the-badge&logoColor=white&labelColor=%23545454&color=%238983e6)](https://javierortizmi.com)
 
@@ -41,74 +43,26 @@ This website was built with React & Next.js (App Router & Server Actions), Types
 
 ## 🚀 Getting Started
 
-1. [Fork](https://github.com/javierortizmi/PersonalPortfolio/fork) or clone this repository.
+Requires Node (see `.node-version`) and [pnpm](https://pnpm.io).
 
-    ```bash
-    git clone https://github.com/javierortizmi/PersonalPortfolio.git
-    ```
+```bash
+git clone https://github.com/javierortizmi/portfolio-2024.git
+cd portfolio-2024
+pnpm install
+pnpm dev
+```
 
-2. Install the dependencies:
-
-    - You can use [bun](https://bun.sh) to install and manage the dependencies.
-
-    ```bash
-    # Install bun for MacOS, WSL & Linux:
-    curl -fsSL https://bun.sh/install | bash
-
-    # Install bun for Windows:
-    powershell -c "iwr bun.sh/install.ps1|iex"
-
-    # Install dependencies with bun:
-    bun install
-    ```
-
-    - or you can use [pnpm](https://pnpm.io):
-
-    ```bash
-    # Install pnpm globally if you don't have it:
-    npm install -g pnpm
-
-    # Install dependencies with pnpm:
-    pnpm install
-    ```
-
-    - or simply use [npm](https://www.npmjs.com/)
-
-    ```bash
-    # Install dependencies with npm:
-    npm install
-    ```
-
-3. Create the `.env.local` file and add the `RESEND_API_KEY` to it.
-
-    ```bash
-    RESEND_API_KEY=your_resend_api_key
-    ```
-
-4. Run the development server:
-
-    ```bash
-    # Run with bun:
-    bun dev
-
-    # Run with pnpm:
-    pnpm dev
-
-    # Run with npm:
-    npm run dev
-    ```
-
-5. Open [**http://localhost:3000**](http://localhost:3000/) with your browser to see the result 🚀
-
-</a>
+Open [**http://localhost:3000**](http://localhost:3000/). No environment variables are needed.
 
 ## 🧞 Commands
 
-|     | Command          | Action                                        |
-| :-- | :--------------- | :-------------------------------------------- |
-| ⚙️  | `dev` or `start` | Starts local dev server at `localhost:3000`.  |
-| ⚙️  | `build`          | Build your production site.                   |
-| ⚙️  | `preview`        | Preview your build locally, before deploying. |
+| Command      | Action                                           |
+| :----------- | :----------------------------------------------- |
+| `pnpm dev`   | Starts the dev server at `localhost:3000`.       |
+| `pnpm build` | Builds the static site into `out/`.              |
+| `pnpm check` | Runs lint (Biome), typecheck and tests (Vitest). |
+
+To preview the build, serve `out/` with any static file server (e.g. `python3 -m http.server -d out`).
 
 ## 🔑 License
 

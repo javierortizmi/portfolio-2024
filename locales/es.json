@@ -89,7 +89,7 @@
     "paragraphs11": "Universidad de Maryland, College Park",
     "paragraphs12": ", amplié mis conocimientos en ",
     "paragraphs13": "visión artificial, IA, desarrollo web y de aplicaciones, y ciberseguridad.",
-    "paragraphs14":  "Actualmente en busca de ",
+    "paragraphs14": "Actualmente en busca de ",
     "paragraphs15": "trabajo",
     "paragraphs16": " para sumergirme más en el mundo de las telecomunicaciones, estoy emocionado por combinar mi experiencia técnica con mi habilidad para la innovación.",
     "paragraphs17": "¡Unámonos para ",
@@ -99,10 +99,7 @@
   "contactData": {
     "title": "Contáctame",
     "description1": "Por favor, contáctame directamente enviando un email a ",
-    "description2": " o a través de este formulario.",
-    "placeholderEmail": "Tu email",
-    "placeholderMessage": "Tu mensaje",
-    "submitBtn": "Enviar"
+    "description2": " o por LinkedIn."
   },
   "footerData": {
     "aboutWebsite1": "Sobre la web: ",

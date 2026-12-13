@@ -1,8 +1,8 @@
 "use client";
 
+import type React from "react";
+import { createContext, useContext, useState } from "react";
 import type { SectionName } from "@/lib/types";
-
-import React, { useState, createContext, useContext } from 'react';
 
 type ActiveSectionContextProviderProps = {
   children: React.ReactNode;
@@ -15,7 +15,8 @@ type ActiveSectionContextType = {
   setTimeOfLastClick: React.Dispatch<React.SetStateAction<number>>;
 };
 
-export const ActiveSectionContext = createContext<ActiveSectionContextType | null>(null);
+export const ActiveSectionContext =
+  createContext<ActiveSectionContextType | null>(null);
 
 export default function ActiveSectionContextProvider({
   children,
@@ -40,7 +41,9 @@ export default function ActiveSectionContextProvider({
 export function useActiveSectionContext() {
   const context = useContext(ActiveSectionContext);
   if (context === null) {
-    throw new Error('useActiveSection must be used within an ActiveSectionContextProvider');
+    throw new Error(
+      "useActiveSection must be used within an ActiveSectionContextProvider",
+    );
   }
   return context;
 }

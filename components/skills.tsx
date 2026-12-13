@@ -1,13 +1,10 @@
 "use client";
 
-import React from "react";
-
 import { motion } from "framer-motion";
-
-import { skillsData } from "@/lib/data";
-import { useSectionInView } from "@/lib/hooks";
 import SectionHeading from "@/components/section-heading";
 import { useDictionary } from "@/context/dictionary-context";
+import { skillsData } from "@/lib/data";
+import { useSectionInView } from "@/lib/hooks";
 
 const fadeInAnimationVariants = {
   initial: {
@@ -33,7 +30,7 @@ export default function Skills() {
       <ul className="flex flex-wrap justify-start gap-2 text-lg text-gray-800">
         {skillsData.map((skill, index) => (
           <motion.li
-            key={index}
+            key={skill.name}
             className="flex items-center justify-center bg-white borderBlack rounded-xl px-3 sm:px-5 py-3 gap-x-2 dark:bg-white/10 dark:text-white/80"
             variants={fadeInAnimationVariants}
             initial="initial"
