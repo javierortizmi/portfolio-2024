@@ -22,7 +22,7 @@
     "experiences": [
       {
         "title": "Software Development Internship",
-        "location":"Madrid, Spain",
+        "location": "Madrid, Spain",
         "description": "During my internship at Tierra Audio, I had the opportunity to work on the development of a plugin based on the JUCE framework. The goal was to remotely control an audio hardware device using WebSocket technology. I collaborated with the UI/UX team to create an intuitive and functional interface for the end user.",
         "icon": "work",
         "date": "May 2024 - Aug 2024"
@@ -57,7 +57,12 @@
       {
         "title": "Robot with Obstacle Detection",
         "description": "Autonomous Vehicle Project developed in C, shows the acquired knowledge in several peripherals controlled by the microcontroller NUCLEO-L152RE Board by STMicroelectronics.",
-        "tags": ["C (Programming Language)", "STMicroelectronics", "Bluetooth", "STM32CubeIDE"],
+        "tags": [
+          "C (Programming Language)",
+          "STMicroelectronics",
+          "Bluetooth",
+          "STM32CubeIDE"
+        ],
         "imageUrl": "/robot_preview.jpg",
         "demoUrl": null,
         "codeUrl": "https://github.com/javierortizmi/AutonomousVehicle"
@@ -84,7 +89,7 @@
     "paragraphs11": "University of Maryland, College Park",
     "paragraphs12": ", I expanded my knowledge in ",
     "paragraphs13": "computer vision, AI, web and app development, and cybersecurity.",
-    "paragraphs14":  "Currently open to ",
+    "paragraphs14": "Currently open to ",
     "paragraphs15": "work",
     "paragraphs16": " to dive deeper into the world of telecommunications, I'm excited to blend my technical expertise with my knack for innovation.",
     "paragraphs17": "Let's join forces and ",
@@ -94,10 +99,7 @@
   "contactData": {
     "title": "Contact Me",
     "description1": "Please contact me directly at ",
-    "description2": " or through this form.",
-    "placeholderEmail": "Your email",
-    "placeholderMessage": "Your message",
-    "submitBtn": "Submit"
+    "description2": " or on LinkedIn."
   },
   "footerData": {
     "aboutWebsite1": "About this website: ",

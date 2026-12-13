@@ -1,17 +1,16 @@
 "use client";
 
-import React from 'react';
-import Link from 'next/link';
+import { motion } from "framer-motion";
+import Link from "next/link";
+import { BsLinkedin } from "react-icons/bs";
+import { FaEnvelope } from "react-icons/fa";
 
-import { toast } from 'sonner';
-import { motion } from 'framer-motion';
+import SectionHeading from "@/components/section-heading";
+import { useDictionary } from "@/context/dictionary-context";
+import { useSectionInView } from "@/lib/hooks";
 
-import { useSectionInView } from '@/lib/hooks';
-import SubmitBtn from '@/components/submit-btn';
-import { sendEmail } from '@/actions/sendEmail';
-import SectionHeading from '@/components/section-heading'
-import { useDictionary } from '@/context/dictionary-context';
-
+const EMAIL = "javierortizmi@gmail.com";
+const LINKEDIN_URL = "https://www.linkedin.com/in/javierortizmi";
 
 export default function Contact() {
   const { dictionary } = useDictionary();
@@ -21,7 +20,7 @@ export default function Contact() {
     <motion.section
       id="contact"
       ref={ref}
-      className="mb-20 sm:mb-28 scroll-mt-28"
+      className="mb-20 sm:mb-28 scroll-mt-28 text-center"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 1 }}
@@ -30,39 +29,29 @@ export default function Contact() {
       <SectionHeading>{dictionary.contactData.title}</SectionHeading>
       <p className="text-gray-700 dark:text-white/80">
         {dictionary.contactData.description1}
-        <Link href="mailto:javierortizmi@gmail.com" className="hover:underline">javierortizmi@gmail.com</Link>
+        <Link href={`mailto:${EMAIL}`} className="underline">
+          {EMAIL}
+        </Link>
         {dictionary.contactData.description2}
       </p>
-      <form
-        action={async (formData) => {
-          const { data, error } = await sendEmail(formData);
-
-          if (error) {
-            toast.error(error);
-            return;
-          }
-
-          toast.success("Message sent!");
-        }}
-        className="flex flex-col mt-10 w-full dark:text-black"
-      >
-        <input
-          name="senderEmail"
-          type="email"
-          placeholder={dictionary.contactData.placeholderEmail}
-          required
-          maxLength={500}
-          className="h-14 rounded-lg borderBlack px-4 dark:bg-white dark:bg-opacity-80 dark:focus:bg-opacity-100 transition-all dark:outline-none"
-        />
-        <textarea
-          name="message"
-          placeholder={dictionary.contactData.placeholderMessage}
-          required
-          maxLength={5000}
-          className="h-52 my-3 rounded-lg borderBlack p-4 dark:bg-white dark:bg-opacity-80 dark:focus:bg-opacity-100 transition-all dark:outline-none"
-        />
-        <SubmitBtn value={dictionary.contactData.submitBtn} />
-      </form>
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-10 font-medium">
+        <Link
+          href={`mailto:${EMAIL}`}
+          className="group h-12 w-56 sm:w-auto bg-gray-900 text-white px-5 py-3 flex items-center justify-center gap-2 rounded-full outline-none focus:scale-105 hover:scale-105 hover:bg-gray-950 active:scale-100 transition dark:bg-white/10"
+        >
+          <FaEnvelope className="opacity-70" />
+          Email
+        </Link>
+        <Link
+          href={LINKEDIN_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="h-12 w-56 sm:w-auto bg-white px-5 py-3 flex items-center justify-center gap-2 rounded-full outline-none focus:scale-105 hover:scale-105 active:scale-100 transition borderBlack dark:bg-white/10"
+        >
+          <BsLinkedin className="w-4 h-4 text-[#0A66C2]" />
+          LinkedIn
+        </Link>
+      </div>
     </motion.section>
   );
 }
