@@ -1,8 +1,9 @@
 import React from "react";
+import { FaJava } from "react-icons/fa6";
 import {
   SiAndroidstudio,
   SiC,
-  SiCss3,
+  SiCss,
   SiExpress,
   SiFirebase,
   SiFramer,
@@ -22,7 +23,6 @@ import {
   SiTailwindcss,
   SiTypescript,
 } from "react-icons/si";
-import { FaJava } from "react-icons/fa6";
 
 export const skillsData = [
   {
@@ -32,7 +32,7 @@ export const skillsData = [
   },
   {
     name: "CSS",
-    icon: React.createElement(SiCss3),
+    icon: React.createElement(SiCss),
     color: "#1572B6",
   },
   {
