@@ -1,5 +1,5 @@
-import { getDictionary } from "@/get-dictionary";
-import data_en from "@/locales/en.json";
+import type { getDictionary } from "@/get-dictionary";
+import type data_en from "@/locales/en.json";
 
 export type SectionName = (typeof data_en.links)[number]["name"];
 

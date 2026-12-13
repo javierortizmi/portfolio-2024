@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useEffect, useState, createContext, useContext } from 'react'
+import type React from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 type Theme = "light" | "dark";
 
-type ThemeContextProviderProps = { 
-  children: React.ReactNode; 
-}
+type ThemeContextProviderProps = {
+  children: React.ReactNode;
+};
 
 type ThemeContextType = {
   theme: Theme;
@@ -15,9 +16,9 @@ type ThemeContextType = {
 
 const ThemeContext = createContext<ThemeContextType | null>(null);
 
-export default function ThemeContextProvider(
-  { children }: ThemeContextProviderProps
-) {
+export default function ThemeContextProvider({
+  children,
+}: ThemeContextProviderProps) {
   const [theme, setTheme] = useState<Theme>("light");
 
   const toggleTheme = () => {
@@ -48,10 +49,12 @@ export default function ThemeContextProvider(
   }, []);
 
   return (
-    <ThemeContext.Provider value={{
-      theme,
-      toggleTheme,
-    }}>
+    <ThemeContext.Provider
+      value={{
+        theme,
+        toggleTheme,
+      }}
+    >
       {children}
     </ThemeContext.Provider>
   );

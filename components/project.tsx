@@ -1,14 +1,13 @@
 "use client";
 
-import Link from "next/link";
+import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
-import React, { useRef } from "react";
+import Link from "next/link";
+import { useRef } from "react";
 import { FaCode } from "react-icons/fa6";
 import { IoTelescope } from "react-icons/io5";
-
-import { motion, useScroll, useTransform } from "framer-motion";
-import { Dictionary } from "@/lib/types";
 import { useDictionary } from "@/context/dictionary-context";
+import type { Dictionary } from "@/lib/types";
 
 export default function Project({
   project,
@@ -66,9 +65,9 @@ export default function Project({
             )}
           </div>
           <ul className="flex flex-wrap justify-center sm:justify-start gap-2">
-            {project.tags.map((tag, index) => (
+            {project.tags.map((tag) => (
               <li
-                key={index}
+                key={tag}
                 className="bg-black/[0.7] px-3 py-1 text-xs uppercase tracking-wider text-white rounded-full dark:text-white/70"
               >
                 {tag}

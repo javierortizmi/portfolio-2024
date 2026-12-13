@@ -1,10 +1,8 @@
-import React, { useRef } from "react";
-
 import { motion, useScroll, useTransform } from "framer-motion";
-
-import { Dictionary } from "@/lib/types";
+import React, { useRef } from "react";
 import { CgWorkAlt } from "react-icons/cg";
 import { LuGraduationCap } from "react-icons/lu";
+import type { Dictionary } from "@/lib/types";
 
 const ICONS: { [key: string]: React.ComponentType } = {
   work: CgWorkAlt,
@@ -27,7 +25,9 @@ export default function ExperienceItem({
   return (
     <article className="mb-10 last:mb-0 ms-7 w-full overflow-hidden">
       <div className="absolute w-8 h-8 rounded-full -start-4 border border-gray-900 bg-gray-700 flex items-center justify-center">
-        <div className="text-gray-50">{React.createElement(ICONS[experience.icon])}</div>
+        <div className="text-gray-50">
+          {React.createElement(ICONS[experience.icon])}
+        </div>
       </div>
       <motion.div
         className="pt-[0.2rem]"

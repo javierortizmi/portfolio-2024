@@ -1,12 +1,9 @@
 "use client";
 
-import React from "react";
-
 import { motion } from "framer-motion";
-
-import { useSectionInView } from "@/lib/hooks";
 import SectionHeading from "@/components/section-heading";
 import { useDictionary } from "@/context/dictionary-context";
+import { useSectionInView } from "@/lib/hooks";
 
 export default function About() {
   const { dictionary } = useDictionary();

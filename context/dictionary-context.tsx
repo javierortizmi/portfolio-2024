@@ -1,8 +1,9 @@
 "use client";
 
-import { Dictionary } from "@/lib/types";
-import React, { createContext, useContext } from "react";
-import { Locale } from "@/i18n-config";
+import type React from "react";
+import { createContext, useContext } from "react";
+import type { Locale } from "@/i18n-config";
+import type { Dictionary } from "@/lib/types";
 
 type DictionaryContextType = {
   dictionary: Dictionary;
@@ -32,7 +33,7 @@ export function useDictionary() {
 
   if (context === null) {
     throw new Error(
-      "useDictionary must be used within a DictionaryContextProvider"
+      "useDictionary must be used within a DictionaryContextProvider",
     );
   }
 

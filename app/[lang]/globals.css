@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 html {
-  scrollbar-color: #7F7F7F7F #00000000;
+  scrollbar-color: #7f7f7f7f #00000000;
   scrollbar-width: thin;
 }
 
